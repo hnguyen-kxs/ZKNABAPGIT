@@ -16,16 +16,34 @@ define view entity ZC_KX_HistoricalSupplyMake
   key  ManufacturingOrder,
   key  ManufacturingOrderItem,
        ManufacturingOrderType,
+       @Semantics.quantity.unitOfMeasure: 'ProductionUnit'
+       MfgOrderPlannedTotalQty,
+       ManufacturingOrderCategory,       
        Currency,
        ProductionPlant,
-       @Semantics.quantity.unitOfMeasure: 'ProductionUnit'
-       MfgOrderItemGoodsReceiptQty,
-       BillofOperationsMaterial,
-       MfgOrderScheduledEndDate,
+       PlanningPlant,
+       BillofOperationsMaterial, 
+       BillofOperationsVariant,  
+       BillOfOperationsType,
+       BillOfOperationsGroup,
+       MfgOrderActualStartDate,
        MfgOrderActualEndDate,
+       MfgOrderPlannedStartDate,
+       MfgOrderPlannedEndDate,
+       MfgOrderScheduledStartDate,
+       MfgOrderScheduledEndDate,
        ProductionUnit,
+       ObjectInternalID,
        @Semantics.quantity.unitOfMeasure: 'ProductionUnit'
        MfgOrderConfirmedYieldQty,
+       Reservation,
+       SalesOrder,
+       SalesOrderItem,   
+       MaterialGoodsReceiptDuration,
+       @Semantics.quantity.unitOfMeasure: 'ProductionUnit'
+       MfgOrderItemPlannedTotalQty, // menge
+       @Semantics.quantity.unitOfMeasure: 'ProductionUnit'
+       MfgOrderItemGoodsReceiptQty,               
        @Semantics.amount.currencyCode: 'Currency'
        StandardPrice,
        PriceUnitQty

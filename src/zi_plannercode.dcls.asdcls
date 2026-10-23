@@ -3,7 +3,17 @@
 define role ZI_PLANNERCODE {
     grant
         select
-            on
-                ZI_PlannerCode
-  where Plant is null and Plant is not null;
+            on ZI_PLANNERCODE                
+       where ( Plant ) = 
+             aspect pfcg_auth (  m_mtdi_org,
+                                 werks,
+                                 mdakt = 'A' )  // display authorization
+             or ( Plant ) = 
+             aspect pfcg_auth (  m_mtdi_org,
+                                 werks,
+                                 mdakt = 'D' )  // value help authorization
+             or ( Plant ) = 
+             aspect pfcg_auth (  m_mtdi_org,
+                                 werks,
+                                 mdakt = 'R' ); // material overview
 }

@@ -1,15 +1,11 @@
-@AbapCatalog.viewEnhancementCategory: [#NONE]
-@AccessControl.authorizationCheck: #CHECK
-@EndUserText.label: 'PlannerCode - Basic'
+@AbapCatalog.viewEnhancementCategory: [#PROJECTION_LIST, #UNION]
+@AccessControl.authorizationCheck: #MANDATORY
+@EndUserText.label: 'Planner Code'
 @Metadata.ignorePropagatedAnnotations: true
-@ObjectModel.usageType:{
-    serviceQuality: #X,
-    sizeCategory: #S,
-    dataClass: #MIXED
-}
-@VDM.viewType: #BASIC
+@ObjectModel.usageType: {serviceQuality: #A, sizeCategory: #S, dataClass: #CUSTOMIZING}
+@VDM.viewType: #COMPOSITE
 
-define view entity ZI_PlannerCode
+define view entity ZI_PLANNERCODE
   as select from I_MRPController
 {
   key Plant,

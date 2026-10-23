@@ -1,16 +1,12 @@
 @AbapCatalog.viewEnhancementCategory: [#PROJECTION_LIST, #UNION]
-@AccessControl.authorizationCheck: #CHECK
-@EndUserText.label: 'PlannerCode - Consumption'
+@AccessControl.authorizationCheck: #MANDATORY
+@EndUserText.label: 'Planner Code - Consumption'
 @Metadata.ignorePropagatedAnnotations: true
-@ObjectModel.usageType:{
-    serviceQuality: #X,
-    sizeCategory: #S,
-    dataClass: #MIXED
-}
+@ObjectModel.usageType: {serviceQuality: #A, sizeCategory: #S, dataClass: #CUSTOMIZING}
 @VDM.viewType: #CONSUMPTION
 
 define view entity ZC_KX_PlannerCode
-  as select from ZI_PlannerCode
+  as select from ZI_PLANNERCODE
 {
   key Plant,
   key MRPController,
