@@ -10,9 +10,6 @@
 }
 @VDM.viewType: #COMPOSITE
 
-@DataIntegration.deltaReplication.intended: true
-@DataIntegration.deltaReplication.ignoredDataSources: [ 'I_Customer', 'I_SalesDocumentTypeLangDepdnt', 'I_SalesDocumentItem', 'I_SDScheduleLineWthOpenRqmtQty' ]
-
 define view entity ZI_SalesOrders
   as select from    I_SalesDocumentScheduleLine    as _SalesOrd
     inner join      I_SDScheduleLineWthOpenRqmtQty as _OpenQty   on  _SalesOrd.SalesDocument     = _OpenQty.SalesDocument

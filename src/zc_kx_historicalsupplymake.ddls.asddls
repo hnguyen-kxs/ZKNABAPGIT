@@ -27,7 +27,7 @@ define view entity ZC_KX_HistoricalSupplyMake
        BillOfOperationsType,
        BillOfOperationsGroup,
        MfgOrderActualStartDate,
-       MfgOrderActualEndDate,
+       MfgOrderItemActualDeliveryDate,
        MfgOrderPlannedStartDate,
        MfgOrderPlannedEndDate,
        MfgOrderScheduledStartDate,
@@ -41,7 +41,7 @@ define view entity ZC_KX_HistoricalSupplyMake
        SalesOrderItem,   
        MaterialGoodsReceiptDuration,
        @Semantics.quantity.unitOfMeasure: 'ProductionUnit'
-       MfgOrderItemPlannedTotalQty, // menge
+       MfgOrderItemPlannedTotalQty,
        @Semantics.quantity.unitOfMeasure: 'ProductionUnit'
        MfgOrderItemGoodsReceiptQty,               
        @Semantics.amount.currencyCode: 'Currency'

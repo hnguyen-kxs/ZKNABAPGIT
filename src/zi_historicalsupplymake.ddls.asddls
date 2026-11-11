@@ -30,7 +30,7 @@ define view entity ZI_HistoricalSupplyMake
       _Order.BillOfOperationsType                              as BillOfOperationsType,
       _Order.BillOfOperationsGroup                             as BillOfOperationsGroup, 
       _Order.MfgOrderActualStartDate                           as MfgOrderActualStartDate,
-      _Order.MfgOrderActualEndDate                             as MfgOrderActualEndDate,  
+      _Item.MfgOrderItemActualDeliveryDate                     as MfgOrderItemActualDeliveryDate,  
       _Order.MfgOrderPlannedStartDate                          as MfgOrderPlannedStartDate,
       _Order.MfgOrderPlannedEndDate                            as MfgOrderPlannedEndDate, 
       _Order.MfgOrderScheduledStartDate                        as MfgOrderScheduledStartDate,
@@ -54,5 +54,5 @@ define view entity ZI_HistoricalSupplyMake
       
 }
 where
-      _Order.MfgOrderActualEndDate >=( dats_add_days(  $session.system_date, -$parameters.p_days, 'FAIL' ) )
+      _Item.MfgOrderItemActualDeliveryDate >=( dats_add_days(  $session.system_date, -$parameters.p_days, 'FAIL' ) )
 
