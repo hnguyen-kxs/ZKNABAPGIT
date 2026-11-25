@@ -18,6 +18,8 @@ define view entity ZI_HistoricalSupplyMake
 {
   key _Order.ManufacturingOrder                                as ManufacturingOrder,
   key _Order.ManufacturingOrderItem                            as ManufacturingOrderItem,
+  key _Valuation.ValuationArea                                 as ValuationArea,
+  key _Valuation.ValuationType                                 as ValuationType,
       _Order.ManufacturingOrderType                            as ManufacturingOrderType,
        @Semantics.quantity.unitOfMeasure: 'ProductionUnit'
       _Order.MfgOrderPlannedTotalQty                           as MfgOrderPlannedTotalQty,

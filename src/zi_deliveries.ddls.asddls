@@ -8,8 +8,7 @@
     dataClass: #MIXED
 }
 @VDM.viewType: #COMPOSITE
-@DataIntegration.deltaReplication.intended: true
-@DataIntegration.deltaReplication.ignoredDataSources: [ 'I_Customer']
+
 define view entity ZI_Deliveries
   as select from I_DeliveryDocumentItem         as _Item
     inner join   I_DeliveryDocument             as _Header   on _Item.DeliveryDocument = _Header.DeliveryDocument
