@@ -11,8 +11,10 @@
 @VDM.viewType: #COMPOSITE
 
 define view entity ZI_PurchaseOrderComponents
-  as select from I_POSubcontractingCompAPI01 as _Res
-    inner join   ZI_PurchaseOrders           as _PurOrd on _Res.Reservation = _PurOrd.Reservation
+  as select from    I_POSubcontractingCompAPI01   as _Res
+    inner join      ZI_PurchaseOrders             as _PurOrd  on _Res.Reservation = _PurOrd.Reservation
+    left outer join I_POSupplierConfirmationAPI01 as _PurConf on  _PurOrd.PurchaseOrder     = _PurConf.PurchaseOrder
+                                                              and _PurOrd.PurchaseOrderItem = _PurConf.PurchaseOrderItem
 {
   key _Res.Reservation                        as Reservation,
   key _Res.ReservationItem                    as ReservationItem,
@@ -35,7 +37,9 @@ define view entity ZI_PurchaseOrderComponents
       cast(_PurOrd.Material as abap.char(40)) as Material,
       _PurOrd.Plant                           as Plant,
       _PurOrd.PurchaseOrderType               as PurchaseOrderType,
-      _PurOrd.SupplyingPlant                  as SupplyingPlant
+      _PurOrd.SupplyingPlant                  as SupplyingPlant,
+
+      _PurConf.SupplierConfirmationCategory   as SupplierConfirmationCategory
 }
 where
       _Res.Material                   <> ''

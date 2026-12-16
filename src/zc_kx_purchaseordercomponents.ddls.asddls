@@ -31,5 +31,7 @@ define view entity ZC_KX_PurchaseOrderComponents
           Material,
           Plant,
           PurchaseOrderType,
-          SupplyingPlant
+          SupplyingPlant,
+          
+          SupplierConfirmationCategory
 }
